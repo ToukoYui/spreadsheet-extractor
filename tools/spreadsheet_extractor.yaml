@@ -1,0 +1,38 @@
+identity:
+  name: "spreadsheet-extractor"
+  author: "toukoyui"
+  label:
+    en_US: "Customize the extraction of table data"
+    zh_Hans: "自定义提取表格数据"
+description:
+  human:
+    en_US: "Construct input parameters in JSON format and choose the column content to export. Each key value pair corresponds to a column in the table: the key is the column name and the value is the variable name."
+    zh_Hans: "使用Json的形式构造入参，自行选择要导出的列内容，一个键值对对应表格的一列：键为列名，值为变量名。"
+  llm: "Construct input parameters in JSON format and choose the column content to export. Each key value pair corresponds to a column in the table: the key is the column name and the value is the variable name."
+parameters:
+  - name: file
+    type: file
+    required: true
+    form: llm
+    label:
+      en_US: The uploaded form
+      zh_Hans: 上传表格
+    human_description:
+      en_US: file
+      zh_Hans: 表格文件，类型可以是csv、xls、xlsx
+    llm_description: 表格文件，类型可以是csv、xls、xlsx
+  - name: table_fields
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Column name variable name mapping
+      zh_Hans: 列名-变量名映射
+    human_description:
+      en_US: 'Fill in {"Column Name":"Variable Name"} in JSON format, where the column name is the name of each column in the table and the variable name is the key name outputted by Json.'
+      zh_Hans: 以json的形式填入{"列名":"变量名"}，列名为表格每一列的名称，变量名将为Json输出的键名。
+    llm_description: 以json的形式填入{"列名":"变量名"}，列名为表格每一列的名称，变量名将为Json输出的键名。
+
+extra:
+  python:
+    source: tools/spreadsheet_extractor.py
